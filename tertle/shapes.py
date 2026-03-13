@@ -1,8 +1,10 @@
 import turtle as t
 import random
 import string
+from k import draw_k, smart_k
 
-r = 150
+
+r = 365
 n = 100000
 z = 720
 
@@ -21,6 +23,8 @@ def bitch(shape, r):
         t.forward(r)
         t.right(120)
         t.forward(r)
+    elif shape == "K":
+        draw_k()
 
 def generate_colorcode():
     code = ""
@@ -31,10 +35,10 @@ def generate_colorcode():
     return code
 
 def randomjump():
-    minx = -500
-    miny = -500
-    maxx = 500
-    maxy = 500
+    minx = -600
+    miny = -1100
+    maxx = 1100
+    maxy = 600
     currentx, currenty = t.pos()
 
     newx = random.randrange(minx, maxx)
@@ -45,10 +49,14 @@ def randomjump():
     t.pendown()
 
 def draw(r, n, z, colorscheme):
+    t.setup(width=2560, height=1440)
+
+
+
     bw = ["black", "white", "grey"]
     rb = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"]
     autumn = ["#FF7F50", "#FF8C00", "#FFA500", "#FFB347", "#FFD580", "#E25822", "#D2691E", "#8B4513", "#A0522D", "#CD853F", "#DEB887", "#F4A460", "#B22222", "#8B0000", "#800000", "#B5651D", "#C04000", "#DAA520", "#B8860B", "#EEDC82"]
-    xmas = ["red", "green", "black", "yellow"]
+    xmas = ["red", "green"]
     stars = ["black"]
     t.speed(10)
     nums = random.randrange(n)
@@ -69,7 +77,7 @@ def draw(r, n, z, colorscheme):
         
         radiu = random.randrange(r)
         turn = random.randrange(z)
-        shapes = ["triangle", "circle", "trap"]
+        shapes = ["triangle", "circle", "trap", "K"]
         shape = random.choice(shapes)
         t.color(color)
         t.right(turn)
